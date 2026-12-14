@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Chess Game</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        .chessboard {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            grid-template-rows: repeat(8, 1fr);
+            width: 400px;
+            height: 400px;
+            border: 2px solid white;
+            user-select: none;
+        }
+
+        .square {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 0;
+            min-height: 0;
+        }
+
+        .square.light {
+            background-color: #f0d9b5;
+        }
+
+        .square.dark {
+            background-color: #b58863;
+        }
+
+        .piece {
+            font-size: clamp(22px, 7vw, 36px);
+            cursor: grab;
+            line-height: 1;
+        }
+
+        .piece:active {
+            cursor: grabbing;
+        }
+
+        .piece.white {
+            color: white;
+            filter: drop-shadow(0 0 2px black);
+        }
+
+        .piece.black {
+            color: black;
+        }
+
+        .chessboard.flipped {
+            transform: rotate(180deg);
+        }
+
+        .flipped .piece {
+            transform: rotate(180deg);
+        }
+
+        @media (max-width: 440px) {
+            .chessboard {
+                width: 95vw;
+                height: 95vw;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="w-full min-h-screen flex justify-center items-center bg-black p-4">
+
+        <div class="chessboard">
+        </div>
+
+    </div>
+
+    <!-- Socket.IO -->
+    <script src="/socket.io/socket.io.js"></script>
+
+    <!-- Chess.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.js"></script>
+
+    <!-- Custom JS -->
+    <script src="/js/chessgame.js"></script>
+
+</body>
+
+</html>
